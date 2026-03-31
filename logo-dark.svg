@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" fill="none">
+  <!-- Scope mark -->
+  <circle cx="60" cy="60" r="40" stroke="#E24B4A" stroke-width="2" fill="none"/>
+  <circle cx="60" cy="60" r="28" stroke="#E24B4A" stroke-width="0.8" opacity="0.5" fill="none"/>
+  <circle cx="60" cy="60" r="4" fill="#E24B4A"/>
+  <!-- Crosshair lines -->
+  <line x1="60" y1="14" x2="60" y2="36" stroke="#E24B4A" stroke-width="2"/>
+  <line x1="60" y1="84" x2="60" y2="106" stroke="#E24B4A" stroke-width="2"/>
+  <line x1="14" y1="60" x2="36" y2="60" stroke="#E24B4A" stroke-width="2"/>
+  <line x1="84" y1="60" x2="106" y2="60" stroke="#E24B4A" stroke-width="2"/>
+  <!-- Code brackets inside scope -->
+  <text x="38" y="70" font-family="'JetBrains Mono','Fira Code',monospace" font-size="24" font-weight="500" fill="#f0f0f0">&lt;</text>
+  <text x="64" y="70" font-family="'JetBrains Mono','Fira Code',monospace" font-size="24" font-weight="500" fill="#f0f0f0">/&gt;</text>
+  <!-- Wordmark -->
+  <text x="124" y="55" font-family="'JetBrains Mono','Fira Code',monospace" font-size="32" font-weight="600" fill="#f0f0f0">sogeki</text>
+  <text x="124" y="88" font-family="'JetBrains Mono','Fira Code',monospace" font-size="32" font-weight="400" fill="#E24B4A">-code</text>
+</svg>
