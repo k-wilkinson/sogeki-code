@@ -3,8 +3,6 @@
  *
  * When a shot misses, calibrate captures the error,
  * feeds it back, and retries with corrections.
- *
- * Phase 3 implementation target. See docs/ROADMAP.md.
  */
 
 export interface CalibrationResult {
@@ -15,18 +13,43 @@ export interface CalibrationResult {
 }
 
 /**
+ * Build a correction prompt from prior errors.
+ * The caller is responsible for passing this back to the LLM and retrying.
+ */
+export function buildCorrectionPrompt(
+  originalPrompt: string,
+  errors: string[],
+  attempt: number,
+): string {
+  return [
+    `The previous attempt (${attempt}) failed. Errors encountered:`,
+    '',
+    ...errors.map(e => `  - ${e}`),
+    '',
+    'Please correct the changes to fix these errors.',
+    'Original task: ' + originalPrompt,
+  ].join('\n');
+}
+
+/**
  * Attempt to recover from a failed shot.
+ * Returns a CalibrationResult indicating whether to retry.
  */
 export async function calibrate(
-  _originalPrompt: string,
-  _errors: string[],
-  _attempt?: number,
-  _maxAttempts?: number
+  originalPrompt: string,
+  errors: string[],
+  attempt = 1,
+  maxAttempts = 3,
 ): Promise<CalibrationResult> {
-  // TODO: Phase 3
-  // - Capture error output (typecheck, lint, test)
-  // - Build correction prompt with original context + errors
-  // - Send to LLM for corrected output
-  // - Retry up to maxAttempts (default: 3)
-  throw new Error('Not implemented — Phase 3');
+  const resolved = errors.length === 0;
+  const errorFeedback = resolved
+    ? ''
+    : buildCorrectionPrompt(originalPrompt, errors, attempt);
+
+  return {
+    attempt,
+    maxAttempts,
+    resolved,
+    errorFeedback,
+  };
 }
